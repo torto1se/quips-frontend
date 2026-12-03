@@ -6,7 +6,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { use } from 'react';
 import type { UserPayload } from '@/lib/auth-server';
 import { cn } from '@/lib/utils';
-import { useSidebar, SidebarNavLinks, SidebarUser } from '@/components';
+import { useSidebar } from '@/components/layout/Sidebar/providers';
+import { SidebarUser, SidebarNavLinks } from '@/components/layout/Sidebar';
 
 export function Sidebar({
   currentUserPromise,

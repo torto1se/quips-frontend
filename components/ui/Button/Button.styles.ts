@@ -1,4 +1,4 @@
-import { Sizes } from '@/components/ui/types';
+import { Sizes } from '../types';
 
 export const buttonBase =
   'inline-flex items-center justify-center outline-none gap-2 font-medium transition-all duration-200 cursor-pointer disabled:pointer-events-none disabled:opacity-50 relative';

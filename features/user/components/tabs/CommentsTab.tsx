@@ -1,11 +1,10 @@
 'use client';
 
-import { Button, CommentSkeleton } from '@/components/ui';
-import { CommentCard } from '@/features/user/components/CommentCard';
-import { useDeleteComment } from '@/features/user/hooks/useDeleteComment';
-import { useUserComments } from '@/features/user/hooks/useUserComments';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { use, useEffect } from 'react';
+import { Button, CommentSkeleton } from '@/components/ui';
+import { useDeleteComment, useUserComments } from '@/features/user/hooks';
+import { CommentCard } from '@/features/user/components/CommentCard';
 
 export function CommentsTab({ params }: { params: Promise<{ username: string }> }) {
   const router = useRouter();

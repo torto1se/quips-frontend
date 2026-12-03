@@ -1,7 +1,8 @@
 import { cookies } from 'next/headers';
 import { getCurrentUser } from '@/lib/auth-server';
 import { SIDEBAR_COOKIE } from '@/lib/sidebar';
-import { Sidebar, SidebarProvider } from '@/components';
+import { Sidebar } from '@/components/layout/Sidebar/Sidebar';
+import { SidebarProvider } from '@/components/layout/Sidebar/providers';
 
 export async function SidebarWrapper() {
   const userPromise = getCurrentUser();

@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
-import { Sizes } from '@/components/ui/types';
 import { Loader2 } from 'lucide-react';
+import { Sizes } from '../types';
 
 interface LoaderProps {
   className?: string;

@@ -1,5 +1,5 @@
-import { ToastType } from '@/components/ui/Toaster/types';
 import { CheckCircle2, AlertCircle, Info, XCircle } from 'lucide-react';
+import { ToastType } from './types';
 
 export function ToastIcon({ type }: { type: ToastType }) {
   const baseStyle = 'w-6 h-6';

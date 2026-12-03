@@ -1,9 +1,11 @@
-import { Sizes } from '@/components/ui/types';
+'use client';
+
 import { ReactNode } from 'react';
 import { buttonBase, buttonSizes, buttonVariants } from './Button.styles';
 import { LucideIcon } from 'lucide-react';
-import { Loader } from '@/components/ui/Loader';
 import { cn } from '@/lib/utils';
+import { Sizes } from '../types';
+import { Loader } from '../Loader';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;

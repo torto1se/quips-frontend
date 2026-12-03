@@ -1,4 +1,4 @@
-import { SidebarSkeleton } from '@/components';
+import { SidebarSkeleton } from '@/components/layout';
 import { SidebarWrapper } from '@/components/layout/Sidebar/SidebarWrapper';
 import { Suspense } from 'react';
 

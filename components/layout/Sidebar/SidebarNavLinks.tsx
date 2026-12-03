@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Search, Heart, MessageCircle, User, Home } from 'lucide-react';
 import type { UserPayload } from '@/lib/auth-server';
 import { cn } from '@/lib/utils';
-import { useSidebar } from '@/components';
+import { useSidebar } from '@/components/layout/Sidebar/providers';
 
 export function SidebarNavLinks({ user }: { user: UserPayload | null }) {
   const pathname = usePathname();

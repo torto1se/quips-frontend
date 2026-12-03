@@ -2,8 +2,7 @@
 
 import { CommentSkeleton } from '@/components/ui';
 import { CommentCard } from '@/features/user/components/CommentCard';
-import { useDeleteComment } from '@/features/user/hooks/useDeleteComment';
-import { useUserComments } from '@/features/user/hooks/useUserComments';
+import { useDeleteComment, useUserComments } from '@/features/user/hooks';
 import Link from 'next/link';
 import { use } from 'react';
 

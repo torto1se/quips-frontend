@@ -1,5 +1,5 @@
-import { DEFAULT_TITLES } from '@/components/ui/Toaster/types';
 import { toast as sonnerToast, ExternalToast } from 'sonner';
+import { DEFAULT_TITLES } from './types';
 
 export const toast = {
   success: (description?: string, options?: ExternalToast) =>

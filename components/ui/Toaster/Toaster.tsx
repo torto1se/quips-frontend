@@ -1,7 +1,7 @@
 'use client';
 
-import { ToastIcon } from '@/components/ui';
 import { Toaster as Sonner } from 'sonner';
+import { ToastIcon } from './ToastIcon';
 
 export const Toaster = () => {
   return (
