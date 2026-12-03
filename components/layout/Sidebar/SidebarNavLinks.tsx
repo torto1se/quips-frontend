@@ -5,9 +5,11 @@ import { usePathname } from 'next/navigation';
 import { Search, Heart, MessageCircle, User, Home } from 'lucide-react';
 import type { UserPayload } from '@/lib/auth-server';
 import { cn } from '@/lib/utils';
+import { useSidebar } from '@/components';
 
 export function SidebarNavLinks({ user }: { user: UserPayload | null }) {
   const pathname = usePathname();
+  const { isCollapsed } = useSidebar();
 
   const navItems = [
     { name: 'Главная', href: '/', icon: Home },
@@ -22,30 +24,30 @@ export function SidebarNavLinks({ user }: { user: UserPayload | null }) {
       {navItems.map((item) => {
         const isActive =
           pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+
         return (
           <Link
             className={cn(
-              'group flex items-center justify-between px-2 py-3 text-lg transition-all duration-200',
+              'group relative flex items-center justify-between rounded-lg px-3 py-3 transition-colors duration-200 outline-none',
               isActive
-                ? 'bg-accent-dark text-text-main border-accent rounded-lg border-r-2'
-                : 'text-text-muted hover:bg-accent-dark/60 border-transparent hover:rounded-lg',
+                ? 'bg-accent-dark text-text-main'
+                : 'text-text-muted hover:bg-accent-dark/60',
             )}
             key={item.name}
             href={item.href}
+            title={isCollapsed ? item.name : undefined}
           >
-            <div className="flex items-center gap-3">
-              <item.icon
-                className={cn('h-6 w-6', isActive ? 'text-text-main' : 'text-text-muted')}
-                strokeWidth={2}
-              />
-              {item.name}
+            <div className={cn('flex items-center', !isCollapsed && 'gap-3')}>
+              <item.icon className="h-6 w-6 shrink-0" />
+              {!isCollapsed && <span className="whitespace-nowrap">{item.name}</span>}
             </div>
-            {item.badge && (
-              <span
-                className={cn('text-text-muted rounded-full', isActive ? 'text-text-main' : '')}
-              >
-                {item.badge}
-              </span>
+
+            {!isCollapsed && item.badge && (
+              <span className="text-sm font-medium">{item.badge}</span>
+            )}
+
+            {isCollapsed && item.badge && (
+              <span className="bg-error absolute top-2 right-2 h-2 w-2 rounded-full" />
             )}
           </Link>
         );

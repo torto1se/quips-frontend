@@ -1,14 +1,14 @@
-import { Sidebar } from '@/components/layout';
-import { SidebarSkeleton } from '@/components/layout/Sidebar/SidebarSkeleton';
-import { getCurrentUser } from '@/lib/auth-server';
+import { SidebarSkeleton } from '@/components';
+import { SidebarWrapper } from '@/components/layout/Sidebar/SidebarWrapper';
 import { Suspense } from 'react';
 
-export default function MainLayout({ children }: { children: React.ReactNode }) {
-  const currentUserPromise = getCurrentUser();
+export const instant = false;
+
+export default async function MainLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-screen overflow-hidden">
       <Suspense fallback={<SidebarSkeleton />}>
-        <Sidebar currentUserPromise={currentUserPromise} />
+        <SidebarWrapper />
       </Suspense>
       <main className="flex-1 overflow-x-hidden overflow-y-auto">{children}</main>
     </div>
