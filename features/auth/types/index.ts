@@ -20,3 +20,7 @@ export interface LoginResponse {
 export interface RegisterResponse {
   message: string;
 }
+
+export interface LogoutResponse {
+  message: string;
+}

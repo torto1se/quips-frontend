@@ -23,7 +23,7 @@ export const getCurrentUser = cache(async (): Promise<UserPayload | null> => {
       headers: {
         Cookie: `access_token=${token}`,
       },
-      next: { revalidate: 10 },
+      cache: 'no-store',
     });
 
     if (!res.ok) return null;

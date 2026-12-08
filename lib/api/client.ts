@@ -63,14 +63,26 @@ export const api = {
   get: <T>(endpoint: string, options?: RequestInit) =>
     request<T>(endpoint, { method: 'GET', ...options }),
 
-  post: <T, B = unknown>(endpoint: string, body: B, options?: RequestInit) =>
-    request<T>(endpoint, { method: 'POST', body: JSON.stringify(body), ...options }),
+  post: <T, B = unknown>(endpoint: string, body?: B, options?: RequestInit) =>
+    request<T>(endpoint, {
+      method: 'POST',
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      ...options,
+    }),
 
-  put: <T, B = unknown>(endpoint: string, body: B, options?: RequestInit) =>
-    request<T>(endpoint, { method: 'PUT', body: JSON.stringify(body), ...options }),
+  put: <T, B = unknown>(endpoint: string, body?: B, options?: RequestInit) =>
+    request<T>(endpoint, {
+      method: 'PUT',
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      ...options,
+    }),
 
-  patch: <T, B = unknown>(endpoint: string, body: B, options?: RequestInit) =>
-    request<T>(endpoint, { method: 'PATCH', body: JSON.stringify(body), ...options }),
+  patch: <T, B = unknown>(endpoint: string, body?: B, options?: RequestInit) =>
+    request<T>(endpoint, {
+      method: 'PATCH',
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      ...options,
+    }),
 
   delete: <T>(endpoint: string, options?: RequestInit) =>
     request<T>(endpoint, { method: 'DELETE', ...options }),
