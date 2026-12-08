@@ -1,15 +1,7 @@
 'use client';
 
-import { serializeSidebarCookie, SIDEBAR_COOKIE } from '@/lib/sidebar';
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react';
+import { serializeSidebarCookie } from '@/lib/sidebar';
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 
 interface SidebarContextValue {
   isCollapsed: boolean;

@@ -1,12 +1,10 @@
 'use client';
 
 import { Button, ConfirmModal, toast } from '@/components/ui';
-import { api } from '@/lib/api/client';
 import { UserPayload } from '@/lib/auth-server';
 import { LogIn, LogOut } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useSidebar } from '@/components/layout/Sidebar/providers';
