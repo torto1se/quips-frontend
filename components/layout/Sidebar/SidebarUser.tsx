@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useSidebar } from '@/components/layout/Sidebar/providers';
-import { useLogout } from '@/features/auth/hooks/useLogout';
+import { useLogout } from '@/features/auth/hooks';
 
 export function SidebarUser({ user }: { user: UserPayload | null }) {
   const { isCollapsed } = useSidebar();

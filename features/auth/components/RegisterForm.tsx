@@ -2,9 +2,9 @@
 
 import { Mail, User, LockKeyhole } from 'lucide-react';
 import { Button, Input } from '@/components/ui';
-import { useRegister } from '@/features/auth/hooks/useRegister';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRegister } from '@/features/auth/hooks';
 
 export function RegisterForm() {
   const { mutate: register, isPending } = useRegister();

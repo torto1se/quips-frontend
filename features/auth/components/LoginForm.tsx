@@ -2,9 +2,9 @@
 
 import { User, LockKeyhole } from 'lucide-react';
 import { Button, Input } from '@/components/ui';
-import { useLogin } from '@/features/auth/hooks/useLogin';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useLogin } from '@/features/auth/hooks';
 
 export function LoginForm() {
   const { mutate: login, isPending } = useLogin();
