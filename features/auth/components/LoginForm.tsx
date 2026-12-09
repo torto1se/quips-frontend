@@ -2,7 +2,9 @@
 
 import { User, LockKeyhole } from 'lucide-react';
 import { Button, Input } from '@/components/ui';
-import { useLogin } from '@/features/auth/hooks/useLogin';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useLogin } from '@/features/auth/hooks';
 
 export function LoginForm() {
   const { mutate: login, isPending } = useLogin();
@@ -20,34 +22,71 @@ export function LoginForm() {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-5"
-    >
-      <Input
-        label="Никнейм"
-        name="username"
-        autoComplete="username"
-        icon={User}
-        required
-      />
-      <Input
-        label="Пароль"
-        name="password"
-        autoComplete="current-password"
-        type="password"
-        icon={LockKeyhole}
-        required
-      />
-
-      <Button
-        variant="outline"
-        type="submit"
-        isLoading={isPending}
-        className="font-bold uppercase"
+    <div className="text-text-main flex h-full flex-col items-center justify-center gap-4">
+      <div className="flex flex-col items-center gap-4">
+        <div className="flex items-center gap-2">
+          <Link href={'/'}>
+            <Image
+              src={'/icon.svg'}
+              alt="Quips"
+              width={44}
+              height={44}
+            />
+          </Link>
+          <Link href={'/'}>
+            <h1 className="text-3xl font-semibold uppercase">QUIPS</h1>
+          </Link>
+        </div>
+        <h1 className="text-xl">Войти в аккаунт</h1>
+      </div>
+      <form
+        className="flex flex-col items-center space-y-5"
+        onSubmit={handleSubmit}
       >
-        Войти
-      </Button>
-    </form>
+        <Input
+          name="username"
+          label="Никнейм"
+          autoComplete="username"
+          icon={User}
+          required
+        />
+        <Input
+          name="password"
+          label="Пароль"
+          autoComplete="current-password"
+          type="password"
+          icon={LockKeyhole}
+          required
+          action={
+            <Link
+              className="text-accent text-sm hover:underline"
+              href={'#'}
+            >
+              Забыли пароль?
+            </Link>
+          }
+        />
+
+        <Button
+          className="w-full font-bold"
+          variant="outline"
+          type="submit"
+          isLoading={isPending}
+          isUppercase
+        >
+          Войти
+        </Button>
+
+        <span>
+          Нет аккаунта?{' '}
+          <Link
+            className="text-accent hover:underline"
+            href={'/register'}
+          >
+            Создать
+          </Link>
+        </span>
+      </form>
+    </div>
   );
 }

@@ -1,5 +1,11 @@
 import { api } from '@/lib/api/client';
-import { LoginData, LoginResponse, RegisterData, RegisterResponse } from '@/features/auth/types';
+import {
+  LoginData,
+  LoginResponse,
+  LogoutResponse,
+  RegisterData,
+  RegisterResponse,
+} from '@/features/auth/types';
 
 export const auth = {
   login: async (data: LoginData): Promise<LoginResponse> => {
@@ -7,5 +13,8 @@ export const auth = {
   },
   register: async (data: RegisterData): Promise<RegisterResponse> => {
     return api.post<RegisterResponse, RegisterData>('/auth/registration', data);
+  },
+  logout: async (): Promise<LogoutResponse> => {
+    return api.post<LogoutResponse>('/auth/logout');
   },
 };

@@ -1,18 +1,18 @@
-import { Sizes } from '@/components/ui/types';
+import { Sizes } from '../types';
 
 export const buttonBase =
-  'w-full rounded-xl transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer ' +
-  'disabled:opacity-50 disabled:cursor-not-allowed';
+  'inline-flex items-center justify-center outline-none gap-2 font-medium transition-all duration-200 cursor-pointer disabled:pointer-events-none disabled:opacity-50 relative';
 
 export const buttonVariants = {
   primary: 'bg-accent text-text-main hover:opacity-90',
   outline: 'bg-transparent text-accent border border-accent hover:bg-accent/10',
-  flat: 'bg-transparent text-muted hover:text-main',
+  flat: 'bg-transparent text-text-main hover:bg-accent-dark/60',
 };
 
-export const buttonSizes: Record<Sizes, string> = {
-  sm: 'py-1.5 px-3 text-sm',
-  md: 'py-3 px-4 text-md tracking-wide',
-  lg: 'py-4 px-6 text-lg tracking-wider',
-  xl: 'py-5 px-8 text-xl',
-};
+export const buttonSizes = {
+  xs: 'rounded-lg px-2.5 py-1.5 text-xs',
+  sm: 'rounded-lg px-3 py-1.5 text-sm',
+  md: 'rounded-lg px-4 py-2 text-sm tracking-widest',
+  lg: 'rounded-xl px-5 py-2.5 text-base tracking-wider',
+  xl: 'rounded-xl px-6 py-3 text-base',
+} satisfies Record<Sizes, string>;

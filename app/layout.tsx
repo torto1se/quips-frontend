@@ -1,18 +1,13 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Inter } from 'next/font/google';
 import '@/styles/globals.css';
-import QueryProvider from '@/providers/QueryProvider';
 import { Toaster } from '@/components/ui';
-import Link from 'next/link';
+import QueryProvider from '@/providers/QueryProvider';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+const inter = Inter({
+  subsets: ['latin', 'cyrillic'],
+  variable: '--font-inter',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -26,14 +21,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
+      className={`${inter.variable} h-full antialiased`}
       lang="ru"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="bg-bg-page text-text-main flex h-full flex-col font-sans outline-none">
         <QueryProvider>
           <Toaster />
-          <Link href={'/login'}>Вход</Link>
-          <Link href={'/user/test3'}>test3</Link>
           {children}
         </QueryProvider>
       </body>

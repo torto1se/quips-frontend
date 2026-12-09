@@ -1,4 +1,3 @@
-import { Loader } from '@/components/ui';
 import { ProfileLayoutClient } from '@/features/user';
 import { getCurrentUser } from '@/lib/auth-server';
 import { Metadata } from 'next';
@@ -35,30 +34,27 @@ export default function Layout({
   children: React.ReactNode;
   params: Promise<{ username: string }>;
 }) {
+  const currentUserPromise = getCurrentUser();
   return (
-    <Suspense fallback={<Loader size="xl" />}>
-      <LayoutContent params={params}>{children}</LayoutContent>
+    <Suspense fallback={<ProfileLayoutSkeleton />}>
+      <ProfileLayoutClient
+        params={params}
+        currentUserPromise={currentUserPromise}
+      >
+        {children}
+      </ProfileLayoutClient>
     </Suspense>
   );
 }
 
-async function LayoutContent({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ username: string }>;
-}) {
-  const { username } = await params;
-  const currentUser = await getCurrentUser();
-  const isOwnProfile = currentUser?.username === username;
-
+function ProfileLayoutSkeleton() {
   return (
-    <ProfileLayoutClient
-      username={username}
-      isOwnProfile={isOwnProfile}
-    >
-      {children}
-    </ProfileLayoutClient>
+    <div className="mx-auto w-full max-w-300 animate-pulse pb-10">
+      <div className="relative mb-16 h-64 overflow-hidden rounded-b-xl bg-gray-900" />
+      <div className="space-y-4 px-8">
+        <div className="h-10 w-32 rounded-md bg-gray-800" />
+        <div className="h-10 w-full rounded-md bg-gray-800" />
+      </div>
+    </div>
   );
 }

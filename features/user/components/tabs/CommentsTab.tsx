@@ -1,24 +1,23 @@
 'use client';
 
-import { CommentSkeleton } from '@/components/ui';
-import { useUserComments } from '@/features/user/hooks/useUserComments';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { use, useEffect } from 'react';
+import { Button, CommentSkeleton } from '@/components/ui';
+import { useDeleteComment, useUserComments } from '@/features/user/hooks';
+import { CommentCard } from '@/features/user/components/CommentCard';
 
-export function CommentsTab({
-  username,
-  page,
-  limit,
-}: {
-  username: string;
-  page: number;
-  limit: number;
-}) {
+export function CommentsTab({ params }: { params: Promise<{ username: string }> }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const { username } = use(params);
+
+  const page = Number(searchParams.get('page')) || 1;
+  const limit = Number(searchParams.get('limit')) || 5;
+
+  const { mutateAsync: deleteComment, isPending: isDeleting } = useDeleteComment(username);
 
   const {
     data: commentsData,
-    isLoading,
     isPlaceholderData,
     isFetching,
   } = useUserComments(username, page, limit);
@@ -26,6 +25,18 @@ export function CommentsTab({
   const updateUrl = (newPage: number, newLimit: number) => {
     router.push(`/user/${username}/comments?page=${newPage}&limit=${newLimit}`, { scroll: false });
   };
+
+  useEffect(() => {
+    if (commentsData?.meta) {
+      const totalPages = commentsData.meta.totalPages;
+
+      if (page > totalPages && totalPages > 0) {
+        updateUrl(totalPages, limit);
+      } else if (commentsData.comments.length === 0 && page > 1) {
+        updateUrl(page - 1, limit);
+      }
+    }
+  }, [commentsData, page, limit]);
 
   const handlePageChange = (newPage: number) => {
     updateUrl(newPage, limit);
@@ -37,24 +48,24 @@ export function CommentsTab({
   };
 
   return (
-    <div className="max-w-4xl bg-gray-900/50 p-6 rounded-xl border border-gray-800">
-      <div className="flex justify-between items-center mb-6">
+    <div className="w-full">
+      <div className="mb-6 flex items-center justify-between">
         <h2 className="text-xl font-bold">
           Все комментарии ({commentsData?.meta.totalCount || 0})
         </h2>
 
         <div className="flex items-center gap-2">
           <label
+            className="text-text-muted text-sm"
             htmlFor="limit-select"
-            className="text-sm text-gray-400"
           >
             Показывать по:
           </label>
           <select
+            className="bg-bg-page border-border text-text-muted cursor-pointer rounded-lg border px-3 py-1.5 text-sm transition-all outline-none"
             id="limit-select"
             value={limit}
             onChange={handleLimitChange}
-            className="bg-gray-800 border border-gray-700 text-sm rounded-lg px-3 py-1.5 outline-none text-white cursor-pointer"
           >
             <option value={5}>5</option>
             <option value={10}>10</option>
@@ -64,7 +75,7 @@ export function CommentsTab({
         </div>
       </div>
       <div
-        className={`space-y-4 transition-opacity duration-200 ${isPlaceholderData ? 'opacity-50 pointer-events-none' : ''}`}
+        className={`space-y-4 transition-opacity duration-200 ${isPlaceholderData ? 'pointer-events-none opacity-50' : ''}`}
       >
         {!commentsData && isFetching && (
           <div className="space-y-4">
@@ -75,73 +86,42 @@ export function CommentsTab({
         )}
 
         {commentsData && commentsData.comments.length === 0 && (
-          <div className="text-gray-500">Комментариев пока нет</div>
+          <div className="text-text-main">Комментариев пока нет</div>
         )}
 
         {commentsData?.comments.map((comment) => (
-          <div
+          <CommentCard
             key={comment.id}
-            className="bg-gray-800/50 p-5 rounded-lg flex gap-4"
-          >
-            {comment.author.avatarUrl ? (
-              <Image
-                src={comment.author.avatarUrl}
-                alt={comment.author.username}
-                width={48}
-                height={48}
-                className="rounded-full object-cover"
-              />
-            ) : (
-              <div className="w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center text-gray-400 font-bold">
-                {comment.author.username.charAt(0).toUpperCase()}
-              </div>
-            )}
-            <div>
-              <div className="flex gap-4 items-center mb-1">
-                <span className="font-bold">{comment.author.username}</span>
-                <span className="text-yellow-500 text-sm">
-                  {'★'.repeat(comment.rating)}
-                  {'☆'.repeat(5 - comment.rating)}
-                </span>
-              </div>
-              <p className="text-gray-300">{comment.text}</p>
-              <span className="text-xs text-gray-500 mt-2 block">
-                {new Date(comment.createdAt).toLocaleDateString('ru-RU', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                  hour: '2-digit',
-                  minute: '2-digit',
-                })}
-              </span>
-            </div>
-          </div>
+            comment={comment}
+            onDelete={deleteComment}
+            isDeleting={isDeleting}
+          />
         ))}
       </div>
       {commentsData && commentsData?.meta.totalPages > 1 && (
-        <div className="flex justify-center items-center gap-4 mt-8 pt-4 border-t border-gray-800">
-          <button
+        <div className="mt-8 flex items-center justify-center gap-4 border-t border-gray-800 pt-4">
+          <Button
             disabled={page === 1 || isPlaceholderData}
             onClick={() => handlePageChange(page - 1)}
-            className="px-4 py-2 bg-gray-800 rounded disabled:opacity-50 hover:bg-gray-700 transition"
+            variant="primary"
           >
             Назад
-          </button>
+          </Button>
 
-          <span className="text-sm text-gray-400 flex items-center gap-2">
+          <span className="flex items-center gap-2 text-sm text-gray-400">
             Страница {page} из {commentsData?.meta.totalPages}
             {isPlaceholderData && (
-              <span className="w-3 h-3 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
+              <span className="h-3 w-3 animate-spin rounded-full border-2 border-gray-400 border-t-transparent" />
             )}
           </span>
 
-          <button
+          <Button
             disabled={page === commentsData?.meta.totalPages || isPlaceholderData}
             onClick={() => handlePageChange(page + 1)}
-            className="px-4 py-2 bg-gray-800 rounded disabled:opacity-50 hover:bg-gray-700 transition"
+            variant="primary"
           >
             Вперед
-          </button>
+          </Button>
         </div>
       )}
     </div>
